@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Claim Rejected</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            background-color: #f9f9f9;
+            padding: 40px;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+        .rejected-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .info-box {
+            background-color: white;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .label {
+            font-weight: bold;
+            width: 40%;
+            color: #555;
+        }
+        .value {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        .reason-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        .button {
+            background-color: #dc3545;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .button:hover {
+            background-color: #c82333;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        .agent-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>❌ Claim Rejected</h1>
+    <p>Your claim could not be approved</p>
+</div>
+
+<div class="content">
+    <div style="text-align: center;">
+        <div class="rejected-badge">
+            ✗ CLAIM REJECTED
+        </div>
+    </div>
+
+    <p>Hello <strong th:text="${clientName}">Client</strong>,</p>
+
+    <p>We regret to inform you that your claim no.<strong th:text="${claimId}">123</strong> has been <strong style="color: #dc3545;">rejected</strong> by our team.</p>
+
+    <div class="reason-box">
+        <strong>📝 Reason for Rejection:</strong>
+        <p style="margin-top: 10px; font-size: 1.1em;" th:text="${rejectionReason}">Reason not specified</p>
+    </div>
+
+    <div class="info-box">
+        <h3 style="margin-top: 0; color: #dc3545;">📋 Claim Details</h3>
+
+        <table>
+            <tr>
+                <td class="label">Claim Number</td>
+                <td class="value" th:text="${claimId}">123</td>
+            </tr>
+            <tr>
+                <td class="label">Related Contract</td>
+                <td class="value" th:text="'CTR-' + ${contractId}">CTR-123</td>
+            </tr>
+            <tr>
+                <td class="label">Claim Date</td>
+                <td class="value" th:text="${claimDate}">15/03/2024</td>
+            </tr>
+            <tr>
+                <td class="label">Claimed Amount</td>
+                <td class="value" th:text="${claimedAmount} + ' TND'">2000.00 TND</td>
+            </tr>
+            <tr>
+                <td class="label">Decision Date</td>
+                <td class="value" th:text="${rejectionDate}">20/03/2024</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="agent-info">
+        <h4 style="margin-top: 0; color: #333;">👤 Your Insurance Agent</h4>
+        <p><strong th:text="${agentName}">Agent Name</strong></p>
+        <p th:if="${agentEmail}" th:text="${agentEmail}">agent@email.com</p>
+        <p>Feel free to contact your agent for more information.</p>
+    </div>
+
+    <h4>📌 What to do next?</h4>
+    <ul>
+        <li>Contact your agent to understand the reasons for rejection</li>
+        <li>You may submit a new claim with additional documents</li>
+        <li>Review your contract terms</li>
+        <li>An agent can help you prepare a new request</li>
+    </ul>
+
+    <div style="text-align: center;">
+        <a href="#" class="button">📞 Contact My Agent</a>
+    </div>
+
+    <div class="footer">
+        <p>This email is an official confirmation of your claim rejection.</p>
+        <p>For any questions, contact your insurance agent.</p>
+        <p>© 2026 Your Insurance Company - All rights reserved</p>
+    </div>
+</div>
+</body>
+</html>
